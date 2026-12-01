@@ -4,6 +4,8 @@
 
 [![Deploy with Clawnify](https://app.clawnify.com/deploy-button.svg)](https://app.clawnify.com/deploy?repo=clawnify/OpenDealflow)
 
+Part of the [Clawnify v1 library](https://www.clawnify.com/v1/venture-capital-crm?utm_source=github&utm_medium=readme&utm_campaign=OpenDealflow): working internal apps you add to your workspace and adapt to your business.
+
 A dealflow CRM for investors — startups, people, a VC pipeline, and a warm-intro relationship graph. Self-hosted, agent-ready, and free. Built for funds that are priced out of Affinity's ~$2,000/seat and don't want to bend HubSpot into something it isn't.
 
 Built with **React + Tailwind + shadcn/ui** on **Hono + SQLite**. Path-based routing, UUID keys, dark mode that follows the OS, and a dual-mode UI: one for humans and one for AI agents (larger targets, always-visible actions).
