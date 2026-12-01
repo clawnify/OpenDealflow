@@ -1,0 +1,42 @@
+{
+  "shots": [
+    {
+      "name": "deals",
+      "caption": "Every deal on one board by stage, with each stage's total and the pipeline's value.",
+      "steps": [{ "click": { "text": "Deals", "selector": "button" } }]
+    },
+    {
+      "name": "contact",
+      "caption": "Open a person to see their role, email and company without leaving the list.",
+      "steps": [{ "click": { "text": "Maya Lindqvist", "selector": "button" } }]
+    },
+    {
+      "name": "company",
+      "caption": "A company with its sector, notes and the people you know there.",
+      "steps": [
+        { "click": { "text": "Companies", "selector": "button" } },
+        { "click": { "text": "Tidewater Robotics", "selector": "tr" } }
+      ]
+    },
+    {
+      "name": "edit-deal",
+      "caption": "Each deal keeps its check size, stage, valuation, who referred it and when it should close.",
+      "steps": [
+        { "click": { "text": "Deals", "selector": "button" } },
+        { "click": { "selector": "[aria-label=\"Edit Quillstack — Seed\"]" } }
+      ]
+    },
+    {
+      "name": "move-deal-video",
+      "caption": "Move a deal to the partner meeting stage, then open it to see the stage it is in now.",
+      "alt": "A recording of the deals board: the cursor opens the stage menu on the Harrow Energy deal, moves it from Sourced to Partner meeting, and opens the deal, whose stage now reads Partner meeting.",
+      "video": true,
+      "steps": [
+        { "click": { "text": "Deals", "selector": "button" }, "seconds": 1.5 },
+        { "click": { "selector": "[aria-label=\"Move Harrow Energy — Seed to another stage\"]" }, "seconds": 1.2 },
+        { "click": { "text": "Partner meeting", "selector": "[role=menuitem]" }, "seconds": 2 },
+        { "click": { "selector": "[aria-label=\"Edit Harrow Energy — Seed\"]" }, "seconds": 3.5 }
+      ]
+    }
+  ]
+}
