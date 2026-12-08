@@ -67,7 +67,7 @@ export function CompaniesPage() {
   const totalPages = Math.max(1, Math.ceil(companiesPag.total / companiesPag.limit));
 
   const addButton = (
-    <Button size="sm" onClick={openCreate}>
+    <Button size="sm" className="h-8" onClick={openCreate}>
       <Plus className="size-4" />
       Add company
     </Button>
@@ -94,11 +94,11 @@ export function CompaniesPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search companies…"
             aria-label="Search companies"
-            className="h-9 w-56 pl-8"
+            className="h-8 w-56 pl-8"
           />
         </div>
         <TableFilter fields={filterFields} filters={companiesPag.filters} onChange={setCompaniesFilters} />
-        <Button size="sm" variant="outline" onClick={() => setImportOpen(true)}>
+        <Button size="sm" variant="outline" className="h-8" onClick={() => setImportOpen(true)}>
           <Upload className="size-4" />
           Import
         </Button>

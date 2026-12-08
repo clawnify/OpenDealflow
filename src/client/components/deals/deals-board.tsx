@@ -36,7 +36,7 @@ export function DealsBoard() {
   };
 
   const addButton = (
-    <Button size="sm" onClick={openCreate}>
+    <Button size="sm" className="h-8" onClick={openCreate}>
       <Plus className="size-4" />
       Add deal
     </Button>

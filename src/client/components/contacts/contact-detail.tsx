@@ -188,8 +188,8 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-auto">
-      <div className="border-b border-border px-6 py-3">
-        <Button size="sm" variant="ghost" onClick={() => navigate("/contacts")} aria-label="Back to contacts">
+      <div className="flex h-10 shrink-0 items-center border-b border-border px-6">
+        <Button size="sm" variant="ghost" className="h-8" onClick={() => navigate("/contacts")} aria-label="Back to contacts">
           <ArrowLeft className="size-4" />
           Contacts
         </Button>

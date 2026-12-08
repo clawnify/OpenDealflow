@@ -21,7 +21,7 @@ export function Sidebar({ route, navigate, card }: { route: Route; navigate: (to
 
   return (
     <aside className="flex w-[260px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar">
-      <div className="flex items-center gap-2.5 border-b border-sidebar-border px-5 py-4">
+      <div className="flex h-10 shrink-0 items-center gap-2.5 border-b border-sidebar-border px-5">
         <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
           <Users className="size-4" />
         </div>

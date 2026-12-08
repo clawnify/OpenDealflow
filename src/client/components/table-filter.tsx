@@ -84,7 +84,7 @@ export function TableFilter({ fields, filters, onChange }: {
           </button>
         </span>
       ))}
-      <Button size="sm" variant="outline" onClick={() => setOpen((o) => !o)}>
+      <Button size="sm" variant="outline" className="h-8" onClick={() => setOpen((o) => !o)}>
         <FilterIcon className="size-4" />
         Filter{filters.length ? ` · ${filters.length}` : ""}
       </Button>
