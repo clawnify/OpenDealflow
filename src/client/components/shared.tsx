@@ -7,7 +7,7 @@ export function Avatar({ firstName, lastName, className }: { firstName?: string 
   const initials = getInitials(firstName, lastName);
   const c = categoryClasses(`${firstName ?? ""} ${lastName ?? ""}`.trim() || "?");
   return (
-    <span className={cn("inline-flex size-7 shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-semibold", c.bg, c.text, className)}>
+    <span className={cn("inline-flex size-7 shrink-0 items-center justify-center rounded-full text-[0.75rem] font-semibold", c.bg, c.text, className)}>
       {initials}
     </span>
   );
@@ -28,7 +28,7 @@ export function EntityIcon({ name, domain, className }: { name: string; domain?:
     );
   }
   return (
-    <span className={cn("inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-[0.625rem] font-semibold", c.bg, c.text, className)}>
+    <span className={cn("inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-[0.75rem] font-semibold", c.bg, c.text, className)}>
       {(name?.[0] || "?").toUpperCase()}
     </span>
   );
@@ -41,24 +41,25 @@ export function CategoryBadge({ value, className }: { value?: string | null; cla
   return (
     <span
       title={value}
-      className={cn("inline-block max-w-[12rem] truncate rounded-full border px-2 py-0.5 align-middle text-xs font-normal capitalize", c.bg, c.text, c.border, className)}
+      className={cn("inline-block h-5 max-w-[12rem] truncate rounded-full px-2 align-middle text-[0.8125rem] font-medium leading-5 capitalize", c.bg, c.text, className)}
     >
       {value}
     </span>
   );
 }
 
-/** Sticky page toolbar: heading-1 left (with live count), actions right. */
+/** Sticky page toolbar: 40px, the title in 14px / 600 (with live count) left,
+ *  actions right. On a phone the actions wrap under the title. */
 export function PageHeader({ title, count, children }: { title: string; count?: number; children?: ReactNode }) {
   return (
-    <header className="flex items-center justify-between gap-3 border-b border-border px-6 py-3">
-      <div className="flex items-baseline gap-2.5">
-        <h1 className="text-xl font-bold tracking-tight">{title}</h1>
+    <header className="flex min-h-10 shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border px-4 py-0.5">
+      <div className="flex min-w-0 items-baseline gap-2">
+        <h1 className="truncate text-sm font-semibold">{title}</h1>
         {count !== undefined && (
           <span className="tabular text-[0.8125rem] text-muted-foreground">{count} {count === 1 ? "record" : "records"}</span>
         )}
       </div>
-      <div className="flex items-center gap-2">{children}</div>
+      <div className="flex flex-wrap items-center gap-1.5">{children}</div>
     </header>
   );
 }
@@ -67,8 +68,36 @@ export function PageHeader({ title, count, children }: { title: string; count?: 
 export function EmptyState({ title, action }: { title: string; action?: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-3 p-12 text-center">
-      <p className="text-sm text-muted-foreground">{title}</p>
+      <p className="text-muted-foreground">{title}</p>
       {action}
+    </div>
+  );
+}
+
+/** One grey bar of a loading skeleton. */
+export function Skeleton({ className }: { className?: string }) {
+  return <span aria-hidden className={cn("block h-3 animate-pulse rounded-xs bg-secondary", className)} />;
+}
+
+/** Loading, drawn as the shape of the answer: the toolbar and a table's rows. */
+export function PageSkeleton({ rows = 8 }: { rows?: number }) {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col" role="status" aria-label="Loading">
+      <div className="flex h-10 shrink-0 items-center border-b border-border px-4">
+        <Skeleton className="w-24" />
+      </div>
+      <div className="flex h-8 items-center gap-6 border-b border-border px-3">
+        <Skeleton className="h-2.5 w-16" />
+        <Skeleton className="h-2.5 w-24" />
+        <Skeleton className="h-2.5 w-20" />
+      </div>
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="flex h-8 items-center gap-6 border-b border-rule px-3">
+          <Skeleton className="w-32" />
+          <Skeleton className="w-44" />
+          <Skeleton className="w-24" />
+        </div>
+      ))}
     </div>
   );
 }

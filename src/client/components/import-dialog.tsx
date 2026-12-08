@@ -208,7 +208,7 @@ export function ImportDialog({
         </DialogHeader>
 
         {step === "upload" && (
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-input p-10 text-center transition-colors hover:border-primary hover:bg-secondary">
+          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-input p-10 text-center transition-colors hover:border-primary hover:bg-secondary">
             <input
               type="file"
               accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -222,7 +222,7 @@ export function ImportDialog({
             ) : (
               <>
                 <span className="text-sm font-medium">Choose a CSV or Excel file</span>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-[0.8125rem] text-muted-foreground">
                   .csv, .xlsx, or .xls — first row must be column headers
                 </span>
               </>
@@ -243,7 +243,7 @@ export function ImportDialog({
                     <div className="truncate text-sm font-medium">
                       {header || <span className="text-muted-foreground">Column {i + 1}</span>}
                     </div>
-                    <div className="truncate text-xs text-muted-foreground">{parsed.rows[0]?.[i] || "—"}</div>
+                    <div className="truncate text-[0.8125rem] text-muted-foreground">{parsed.rows[0]?.[i] || "—"}</div>
                   </div>
                   <Select
                     value={mapping[i] === "" ? SKIP : mapping[i]}
@@ -285,7 +285,7 @@ export function ImportDialog({
             </div>
 
             {canInfer && (
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-input p-3 text-sm">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-md p-3 text-sm shadow-edge">
                 <input
                   type="checkbox"
                   className="mt-0.5 size-4 shrink-0 accent-primary"
@@ -294,7 +294,7 @@ export function ImportDialog({
                 />
                 <span>
                   <span className="font-medium">Create companies from work-email domains</span>
-                  <span className="block text-xs text-muted-foreground">
+                  <span className="block text-[0.8125rem] text-muted-foreground">
                     For rows without a company, group contacts by their email domain into a company.
                     Personal providers (Gmail, Outlook, …) are skipped.
                   </span>
@@ -314,14 +314,14 @@ export function ImportDialog({
                     : `Import ${parsed.rows.length} ${parsed.rows.length === 1 ? config.noun : `${config.noun}s`}`}
                 </Button>
               </div>
-              {!hasRequired && <p className="text-xs text-muted-foreground">{config.requiredHint}</p>}
+              {!hasRequired && <p className="text-[0.8125rem] text-muted-foreground">{config.requiredHint}</p>}
             </DialogFooter>
           </div>
         )}
 
         {step === "done" && result && (
           <div className="flex flex-col items-center gap-3 py-6 text-center">
-            <CheckCircle2 className="size-10 text-emerald-600" />
+            <CheckCircle2 className="size-10 text-success" />
             <p className="font-semibold">
               {result.imported} {result.imported === 1 ? config.noun : `${config.noun}s`} imported
             </p>

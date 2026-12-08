@@ -5,23 +5,37 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** Map a color token (e.g. "sky") to a set of Tailwind classes for a card / badge surface. */
+/** The stored colour names (what a pipeline stage keeps, and what the API
+ *  accepts for one), each drawn in a category family from DESIGN.md: tint
+ *  (fill) / text / solid (dot, bar), generated at fixed lightness and chroma
+ *  per role so every family reads equally vivid and every text-on-tint pair
+ *  passes contrast. Each name keeps its own hue. */
 export const colorPalette = {
-  sky:     { bg: "bg-sky-100",     border: "border-sky-300",     text: "text-sky-900",     ring: "ring-sky-400",     dot: "bg-sky-500" },
-  emerald: { bg: "bg-emerald-100", border: "border-emerald-300", text: "text-emerald-900", ring: "ring-emerald-400", dot: "bg-emerald-500" },
-  amber:   { bg: "bg-amber-100",   border: "border-amber-300",   text: "text-amber-900",   ring: "ring-amber-400",   dot: "bg-amber-500" },
-  rose:    { bg: "bg-rose-100",    border: "border-rose-300",    text: "text-rose-900",    ring: "ring-rose-400",    dot: "bg-rose-500" },
-  violet:  { bg: "bg-violet-100",  border: "border-violet-300",  text: "text-violet-900",  ring: "ring-violet-400",  dot: "bg-violet-500" },
-  fuchsia: { bg: "bg-fuchsia-100", border: "border-fuchsia-300", text: "text-fuchsia-900", ring: "ring-fuchsia-400", dot: "bg-fuchsia-500" },
-  teal:    { bg: "bg-teal-100",    border: "border-teal-300",    text: "text-teal-900",    ring: "ring-teal-400",    dot: "bg-teal-500" },
-  orange:  { bg: "bg-orange-100",  border: "border-orange-300",  text: "text-orange-900",  ring: "ring-orange-400",  dot: "bg-orange-500" },
-  slate:   { bg: "bg-slate-100",   border: "border-slate-300",   text: "text-slate-900",   ring: "ring-slate-400",   dot: "bg-slate-500" },
+  sky:     { bg: "bg-cat-9-tint", border: "border-cat-9-solid", text: "text-cat-9-text", ring: "ring-cat-9-solid", dot: "bg-cat-9-solid" },
+  emerald: { bg: "bg-cat-7-tint", border: "border-cat-7-solid", text: "text-cat-7-text", ring: "ring-cat-7-solid", dot: "bg-cat-7-solid" },
+  amber:   { bg: "bg-cat-5-tint", border: "border-cat-5-solid", text: "text-cat-5-text", ring: "ring-cat-5-solid", dot: "bg-cat-5-solid" },
+  rose:    { bg: "bg-cat-3-tint", border: "border-cat-3-solid", text: "text-cat-3-text", ring: "ring-cat-3-solid", dot: "bg-cat-3-solid" },
+  violet:  { bg: "bg-cat-1-tint", border: "border-cat-1-solid", text: "text-cat-1-text", ring: "ring-cat-1-solid", dot: "bg-cat-1-solid" },
+  fuchsia: { bg: "bg-cat-2-tint", border: "border-cat-2-solid", text: "text-cat-2-text", ring: "ring-cat-2-solid", dot: "bg-cat-2-solid" },
+  teal:    { bg: "bg-cat-8-tint", border: "border-cat-8-solid", text: "text-cat-8-text", ring: "ring-cat-8-solid", dot: "bg-cat-8-solid" },
+  orange:  { bg: "bg-cat-4-tint", border: "border-cat-4-solid", text: "text-cat-4-text", ring: "ring-cat-4-solid", dot: "bg-cat-4-solid" },
+  slate:   { bg: "bg-cat-neutral-tint", border: "border-cat-neutral-solid", text: "text-cat-neutral-text", ring: "ring-cat-neutral-solid", dot: "bg-cat-neutral-solid" },
 } as const;
 
 export type ColorToken = keyof typeof colorPalette;
 
-export function colorClasses(token: string | null | undefined): typeof colorPalette[ColorToken] {
-  return colorPalette[(token as ColorToken)] ?? colorPalette.sky;
+/** Semantic states use the status families, never a category stop. */
+const statusPalette = {
+  info:    { bg: "bg-info-tint", border: "border-info-solid", text: "text-info", ring: "ring-info-solid", dot: "bg-info-solid" },
+  success: { bg: "bg-success-tint", border: "border-success-solid", text: "text-success", ring: "ring-success-solid", dot: "bg-success-solid" },
+  warning: { bg: "bg-warning-tint", border: "border-warning-solid", text: "text-warning", ring: "ring-warning-solid", dot: "bg-warning-solid" },
+  danger:  { bg: "bg-destructive-tint", border: "border-destructive-solid", text: "text-destructive", ring: "ring-destructive-solid", dot: "bg-destructive-solid" },
+} as const;
+
+export type Tone = ColorToken | keyof typeof statusPalette;
+
+export function colorClasses(token: string | null | undefined): Record<"bg" | "border" | "text" | "ring" | "dot", string> {
+  return colorPalette[token as ColorToken] ?? statusPalette[token as keyof typeof statusPalette] ?? colorPalette.sky;
 }
 
 const TOKENS = Object.keys(colorPalette) as ColorToken[];

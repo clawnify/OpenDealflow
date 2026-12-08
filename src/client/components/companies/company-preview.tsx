@@ -37,14 +37,14 @@ export function CompanyPreview({
       open
       onClose={onClose}
       onEdit={() => onEdit(company)}
-      icon={<EntityIcon name={company.name} domain={company.domain} className="size-9" />}
+      icon={<EntityIcon name={company.name} domain={company.domain} />}
       title={company.name || "—"}
       subtitle={host || undefined}
     >
       <PreviewSection title="Details">
         <PreviewField label="Domain">
           {host ? (
-            <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--ring)] hover:underline">
+            <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 link">
               {host}
               <ExternalLink className="size-3 shrink-0" />
             </a>
@@ -54,7 +54,7 @@ export function CompanyPreview({
         <PreviewField label="Phone">{company.phone || <Empty />}</PreviewField>
         <PreviewField label="Email">
           {company.email ? (
-            <a href={`mailto:${company.email}`} className="text-[var(--ring)] hover:underline">{company.email}</a>
+            <a href={`mailto:${company.email}`} className="link">{company.email}</a>
           ) : <Empty />}
         </PreviewField>
       </PreviewSection>
@@ -83,7 +83,7 @@ export function CompanyPreview({
           <div className="px-3 py-2 text-sm text-muted-foreground">No contacts yet.</div>
         ) : (
           contacts.map((ct) => (
-            <div key={ct.id} className="flex items-center justify-between gap-3 border-b border-border px-3 py-2 text-sm last:border-0">
+            <div key={ct.id} className="flex min-h-9 items-center justify-between gap-3 border-b border-rule px-3 py-1.5 text-sm last:border-0">
               <span className="truncate font-medium text-foreground">{`${ct.first_name} ${ct.last_name}`.trim() || "—"}</span>
               <span className="truncate text-muted-foreground">{ct.title || ct.email || ""}</span>
             </div>
