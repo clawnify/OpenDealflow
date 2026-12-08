@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Search, Plus, Upload, Pencil, Trash2, ChevronUp, ChevronDown, ExternalLink } from "lucide-react";
+import { Search, Plus, Upload, Pencil, Trash2, ChevronUp, ChevronDown, ExternalLink, Building2, Globe, Tag, Users, type LucideIcon } from "lucide-react";
 import { useCrm } from "@/context";
 import { useSelectedParam } from "@/hooks/use-router";
 import { PageHeader, EntityIcon, CategoryBadge, EmptyState } from "@/components/shared";
@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { CustomFieldDisplay, readCustom } from "@/lib/custom-fields";
+import { CustomFieldDisplay, readCustom, widgetMetaFor } from "@/lib/custom-fields";
 import type { Company } from "@/types";
 
 export function CompaniesPage() {
@@ -67,7 +67,7 @@ export function CompaniesPage() {
   const totalPages = Math.max(1, Math.ceil(companiesPag.total / companiesPag.limit));
 
   const addButton = (
-    <Button size="sm" className="h-8" onClick={openCreate}>
+    <Button size="sm" onClick={openCreate}>
       <Plus className="size-4" />
       Add company
     </Button>
@@ -94,11 +94,11 @@ export function CompaniesPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search companies…"
             aria-label="Search companies"
-            className="h-8 w-56 pl-8"
+            className="w-56 pl-8"
           />
         </div>
         <TableFilter fields={filterFields} filters={companiesPag.filters} onChange={setCompaniesFilters} />
-        <Button size="sm" variant="outline" className="h-8" onClick={() => setImportOpen(true)}>
+        <Button size="sm" variant="outline" onClick={() => setImportOpen(true)}>
           <Upload className="size-4" />
           Import
         </Button>
@@ -113,13 +113,13 @@ export function CompaniesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <SortHeader col="name" pag={companiesPag} onSort={setCompaniesSort}>Name</SortHeader>
-                  <SortHeader col="domain" pag={companiesPag} onSort={setCompaniesSort}>Domain</SortHeader>
-                  <SortHeader col="industry" pag={companiesPag} onSort={setCompaniesSort}>Sector</SortHeader>
+                  <SortHeader col="name" pag={companiesPag} onSort={setCompaniesSort} icon={Building2}>Name</SortHeader>
+                  <SortHeader col="domain" pag={companiesPag} onSort={setCompaniesSort} icon={Globe}>Domain</SortHeader>
+                  <SortHeader col="industry" pag={companiesPag} onSort={setCompaniesSort} icon={Tag}>Sector</SortHeader>
                   {companyFields.map((def) => (
-                    <SortHeader key={def.id} col={def.key} pag={companiesPag} onSort={setCompaniesSort}>{def.label}</SortHeader>
+                    <SortHeader key={def.id} col={def.key} pag={companiesPag} onSort={setCompaniesSort} icon={widgetMetaFor(def)?.icon ?? Tag}>{def.label}</SortHeader>
                   ))}
-                  <TableHead className="text-right">Contacts</TableHead>
+                  <TableHead className="text-right"><span className="inline-flex items-center gap-1.5"><Users className="size-3.5" />Contacts</span></TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
@@ -127,7 +127,7 @@ export function CompaniesPage() {
                 {companies.map((c) => (
                   <TableRow key={c.id} className="cursor-pointer hover:bg-secondary" onClick={() => setPreview(c)}>
                     <TableCell>
-                      <span className="flex min-w-0 items-center gap-2.5 font-medium">
+                      <span className="flex min-w-0 items-center gap-2 font-medium">
                         <EntityIcon name={c.name} domain={c.domain} />
                         <span className="truncate">{c.name || "—"}</span>
                       </span>
@@ -139,7 +139,7 @@ export function CompaniesPage() {
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex max-w-full items-center gap-1 align-middle text-[var(--ring)] hover:underline"
+                          className="inline-flex max-w-full items-center gap-1 align-middle link"
                         >
                           <span className="truncate">{c.domain.replace(/^https?:\/\//i, "").replace(/\/$/, "")}</span>
                           <ExternalLink className="size-3 shrink-0" />
@@ -164,7 +164,6 @@ export function CompaniesPage() {
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="size-8"
                           aria-label={`Edit ${c.name || "company"}`}
                           onClick={() => openEdit(c)}
                         >
@@ -173,7 +172,7 @@ export function CompaniesPage() {
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="size-8 text-muted-foreground hover:text-destructive"
+                          className="text-muted-foreground hover:text-destructive"
                           aria-label={`Delete ${c.name || "company"}`}
                           onClick={() => setDeleteTarget(c)}
                         >
@@ -187,11 +186,11 @@ export function CompaniesPage() {
             </Table>
           </div>
 
-          <footer className="flex items-center justify-between border-t border-border px-6 py-3">
+          <footer className="flex h-10 shrink-0 items-center justify-between border-t border-border px-4">
             <span className="tabular text-[0.8125rem] text-muted-foreground">
               Page {companiesPag.page} of {totalPages}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <Button
                 size="sm"
                 variant="outline"
@@ -235,7 +234,7 @@ export function CompaniesPage() {
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button size="sm" variant="outline">Cancel</Button>
+              <Button size="sm" variant="ghost">Cancel</Button>
             </DialogClose>
             <Button size="sm" variant="destructive" onClick={confirmDelete} disabled={deleting}>
               {deleting ? "Deleting…" : "Delete"}
@@ -251,12 +250,14 @@ function SortHeader({
   col,
   pag,
   onSort,
+  icon: Icon,
   children,
   className,
 }: {
   col: string;
   pag: { sort: string; order: "asc" | "desc" };
   onSort: (col: string) => void;
+  icon?: LucideIcon;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -266,8 +267,9 @@ function SortHeader({
       <button
         onClick={() => onSort(col)}
         aria-label={`Sort by ${col}`}
-        className={cn("inline-flex items-center gap-1 uppercase tracking-wider hover:text-foreground", active && "text-foreground")}
+        className={cn("inline-flex items-center gap-1.5 hover:text-foreground", active && "text-foreground")}
       >
+        {Icon && <Icon className="size-3.5 shrink-0" />}
         {children}
         {active && (pag.order === "asc" ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />)}
       </button>

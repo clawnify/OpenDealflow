@@ -114,7 +114,7 @@ export function CompanyDialog({
         </DialogHeader>
 
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
-          <div className="eyebrow">Company</div>
+          <div className="section-label">Company</div>
 
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="name">Name</Label>
@@ -180,7 +180,7 @@ export function CompanyDialog({
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" size="sm" variant="outline">
+              <Button type="button" size="sm" variant="ghost">
                 Cancel
               </Button>
             </DialogClose>

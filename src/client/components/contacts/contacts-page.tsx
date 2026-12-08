@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Search, Upload, Plus, Pencil, Trash2, ChevronUp, ChevronDown } from "lucide-react";
+import { Search, Upload, Plus, Pencil, Trash2, ChevronUp, ChevronDown, User, AtSign, Phone, Building2, Briefcase, Tag, type LucideIcon } from "lucide-react";
 import { useCrm } from "@/context";
 import { api } from "@/api";
 import { useSelectedParam } from "@/hooks/use-router";
@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { CustomFieldDisplay, readCustom } from "@/lib/custom-fields";
+import { CustomFieldDisplay, readCustom, widgetMetaFor } from "@/lib/custom-fields";
 import type { Contact } from "@/types";
 
 export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
@@ -71,7 +71,7 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
   const totalPages = Math.max(1, Math.ceil(contactsPag.total / contactsPag.limit));
 
   const addButton = (
-    <Button size="sm" className="h-8" onClick={openCreate}>
+    <Button size="sm" onClick={openCreate}>
       <Plus className="size-4" />
       Add contact
     </Button>
@@ -99,11 +99,11 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search contacts…"
             aria-label="Search contacts"
-            className="h-8 w-56 pl-8"
+            className="w-56 pl-8"
           />
         </div>
         <TableFilter fields={filterFields} filters={contactsPag.filters} onChange={setContactsFilters} />
-        <Button size="sm" variant="outline" className="h-8" onClick={() => setImportOpen(true)}>
+        <Button size="sm" variant="outline" onClick={() => setImportOpen(true)}>
           <Upload className="size-4" />
           Import
         </Button>
@@ -116,12 +116,9 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
           action={
             <div className="flex flex-col items-center gap-2">
               {addButton}
-              <button
-                onClick={() => navigate("/settings/properties")}
-                className="text-xs text-muted-foreground hover:text-foreground hover:underline"
-              >
+              <Button variant="ghost" onClick={() => navigate("/settings/properties")}>
                 Set up properties
-              </button>
+              </Button>
             </div>
           }
         />
@@ -131,14 +128,14 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <SortHeader col="first_name" pag={contactsPag} onSort={setContactsSort}>Name</SortHeader>
-                  <SortHeader col="email" pag={contactsPag} onSort={setContactsSort}>Email</SortHeader>
-                  <SortHeader col="phone" pag={contactsPag} onSort={setContactsSort}>Phone</SortHeader>
-                  <TableHead>Company</TableHead>
-                  <SortHeader col="title" pag={contactsPag} onSort={setContactsSort}>Title</SortHeader>
-                  <SortHeader col="status" pag={contactsPag} onSort={setContactsSort}>Type</SortHeader>
+                  <SortHeader col="first_name" pag={contactsPag} onSort={setContactsSort} icon={User}>Name</SortHeader>
+                  <SortHeader col="email" pag={contactsPag} onSort={setContactsSort} icon={AtSign}>Email</SortHeader>
+                  <SortHeader col="phone" pag={contactsPag} onSort={setContactsSort} icon={Phone}>Phone</SortHeader>
+                  <TableHead><span className="inline-flex items-center gap-1.5"><Building2 className="size-3.5" />Company</span></TableHead>
+                  <SortHeader col="title" pag={contactsPag} onSort={setContactsSort} icon={Briefcase}>Title</SortHeader>
+                  <SortHeader col="status" pag={contactsPag} onSort={setContactsSort} icon={Tag}>Type</SortHeader>
                   {contactFields.map((def) => (
-                    <SortHeader key={def.id} col={def.key} pag={contactsPag} onSort={setContactsSort}>{def.label}</SortHeader>
+                    <SortHeader key={def.id} col={def.key} pag={contactsPag} onSort={setContactsSort} icon={widgetMetaFor(def)?.icon ?? Tag}>{def.label}</SortHeader>
                   ))}
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
@@ -152,7 +149,7 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
                         <button
                           onClick={(e) => { e.stopPropagation(); setPreview(c); }}
                           aria-label={`View ${fullName || "contact"}`}
-                          className="flex min-w-0 items-center gap-2.5 text-left font-medium hover:underline"
+                          className="flex min-w-0 items-center gap-2 text-left font-medium hover:underline"
                         >
                           <Avatar firstName={c.first_name} lastName={c.last_name} />
                           <span className="truncate">{fullName || "—"}</span>
@@ -160,7 +157,7 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
                       </TableCell>
                       <TableCell>
                         {c.email ? (
-                          <a href={`mailto:${c.email}`} onClick={(e) => e.stopPropagation()} className="text-[var(--ring)] hover:underline">
+                          <a href={`mailto:${c.email}`} onClick={(e) => e.stopPropagation()} className="link">
                             {c.email}
                           </a>
                         ) : (
@@ -196,7 +193,6 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="size-8"
                             aria-label={`Edit ${fullName || "contact"}`}
                             onClick={() => openEdit(c)}
                           >
@@ -205,7 +201,7 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="size-8 text-muted-foreground hover:text-destructive"
+                            className="text-muted-foreground hover:text-destructive"
                             aria-label={`Delete ${fullName || "contact"}`}
                             onClick={() => setDeleteTarget(c)}
                           >
@@ -220,11 +216,11 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
             </Table>
           </div>
 
-          <footer className="flex items-center justify-between border-t border-border px-6 py-3">
+          <footer className="flex h-10 shrink-0 items-center justify-between border-t border-border px-4">
             <span className="tabular text-[0.8125rem] text-muted-foreground">
               Page {contactsPag.page} of {totalPages}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <Button
                 size="sm"
                 variant="outline"
@@ -268,7 +264,7 @@ export function ContactsPage({ navigate }: { navigate: (to: string) => void }) {
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button size="sm" variant="outline">Cancel</Button>
+              <Button size="sm" variant="ghost">Cancel</Button>
             </DialogClose>
             <Button size="sm" variant="destructive" onClick={confirmDelete} disabled={deleting}>
               {deleting ? "Deleting…" : "Delete"}
@@ -284,12 +280,14 @@ function SortHeader({
   col,
   pag,
   onSort,
+  icon: Icon,
   children,
   className,
 }: {
   col: string;
   pag: { sort: string; order: "asc" | "desc" };
   onSort: (col: string) => void;
+  icon?: LucideIcon;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -299,8 +297,9 @@ function SortHeader({
       <button
         onClick={() => onSort(col)}
         aria-label={`Sort by ${col}`}
-        className={cn("inline-flex items-center gap-1 uppercase tracking-wider hover:text-foreground", active && "text-foreground")}
+        className={cn("inline-flex items-center gap-1.5 hover:text-foreground", active && "text-foreground")}
       >
+        {Icon && <Icon className="size-3.5 shrink-0" />}
         {children}
         {active && (pag.order === "asc" ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />)}
       </button>

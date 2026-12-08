@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, Mail, Calendar, StickyNote, MessageSquare, Trophy, UserPlus, X } from "lucide-react";
 import { useCrm } from "@/context";
-import { Avatar, CategoryBadge } from "@/components/shared";
+import { Avatar, CategoryBadge, Skeleton } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,11 +17,11 @@ import type { Contact, Activity, Relationship } from "@/types";
 type FormKind = "email" | "meeting" | "note";
 
 const ACTIVITY_STYLE: Record<string, { icon: typeof Mail; className: string }> = {
-  email: { icon: Mail, className: "bg-primary/10 text-primary" },
-  meeting: { icon: Calendar, className: "bg-orange-100 text-orange-600 dark:bg-orange-500/10 dark:text-orange-400" },
+  email: { icon: Mail, className: "bg-info-tint text-info" },
+  meeting: { icon: Calendar, className: "bg-cat-4-tint text-cat-4-text" },
   note: { icon: StickyNote, className: "bg-secondary text-muted-foreground" },
-  slack: { icon: MessageSquare, className: "bg-violet-100 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400" },
-  stage_change: { icon: Trophy, className: "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400" },
+  slack: { icon: MessageSquare, className: "bg-cat-1-tint text-cat-1-text" },
+  stage_change: { icon: Trophy, className: "bg-success-tint text-success" },
 };
 
 function parseMeta(meta: string): Record<string, unknown> {
@@ -101,13 +101,30 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
   };
 
   if (contact === undefined) {
-    return <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+    return (
+      <div className="flex min-h-0 flex-1 flex-col" role="status" aria-label="Loading">
+        <div className="flex h-10 shrink-0 items-center border-b border-border px-4">
+          <Skeleton className="w-20" />
+        </div>
+        <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-6">
+          <div className="flex items-center gap-3">
+            <Skeleton className="size-11 rounded-full" />
+            <div className="flex flex-1 flex-col gap-2">
+              <Skeleton className="h-4 w-48" />
+              <Skeleton className="w-64" />
+            </div>
+          </div>
+          <Skeleton className="w-72" />
+          <Skeleton className="w-56" />
+        </div>
+      </div>
+    );
   }
 
   if (contact === null) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3 p-12 text-center">
-        <p className="text-sm text-muted-foreground">Contact not found.</p>
+        <p className="text-muted-foreground">Contact not found.</p>
         <Button size="sm" variant="outline" onClick={() => navigate("/contacts")}>
           <ArrowLeft className="size-4" />
           Back to contacts
@@ -188,8 +205,8 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-auto">
-      <div className="flex h-10 shrink-0 items-center border-b border-border px-6">
-        <Button size="sm" variant="ghost" className="h-8" onClick={() => navigate("/contacts")} aria-label="Back to contacts">
+      <div className="flex h-10 shrink-0 items-center border-b border-border px-2">
+        <Button size="sm" variant="ghost" className="font-semibold text-foreground" onClick={() => navigate("/contacts")} aria-label="Back to contacts">
           <ArrowLeft className="size-4" />
           Contacts
         </Button>
@@ -198,13 +215,13 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
       <div className="mx-auto w-full max-w-2xl p-6">
         <Card className="divide-y divide-border">
           {/* CONTACT */}
-          <section className="flex flex-col gap-4 p-6">
-            <div className="eyebrow">Contact</div>
+          <section className="flex flex-col gap-4 p-5">
+            <div className="section-label">Contact</div>
             <div className="flex items-start gap-3">
               <Avatar firstName={contact.first_name} lastName={contact.last_name} className="size-11 text-sm" />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex items-center gap-2">
-                  <h1 className="text-lg font-bold tracking-tight">{fullName}</h1>
+                  <h1 className="text-[1.375rem] font-semibold leading-tight tracking-[-0.01em]">{fullName}</h1>
                   <CategoryBadge value={contact.status} />
                 </div>
                 {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
@@ -215,7 +232,7 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
                 <dt className="w-16 shrink-0 text-muted-foreground">Email</dt>
                 <dd>
                   {contact.email ? (
-                    <a href={`mailto:${contact.email}`} className="text-[var(--ring)] hover:underline">
+                    <a href={`mailto:${contact.email}`} className="link">
                       {contact.email}
                     </a>
                   ) : (
@@ -231,8 +248,8 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
           </section>
 
           {/* ACTIONS */}
-          <section className="flex flex-col gap-4 p-6">
-            <div className="eyebrow">Actions</div>
+          <section className="flex flex-col gap-4 p-5">
+            <div className="section-label">Actions</div>
             <div className="flex flex-wrap gap-2">
               <Button
                 size="sm"
@@ -263,7 +280,7 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
             </div>
 
             {openForm === "email" && (
-              <form onSubmit={submitEmail} className="flex flex-col gap-3 rounded-md border border-border p-4">
+              <form onSubmit={submitEmail} className="flex flex-col gap-3 rounded-md p-4 shadow-edge">
                 <div className="flex flex-col gap-1.5">
                   <Label htmlFor="email-subject">Subject</Label>
                   <Input id="email-subject" required value={subject} onChange={(e) => setSubject(e.target.value)} />
@@ -281,7 +298,7 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
             )}
 
             {openForm === "meeting" && (
-              <form onSubmit={submitMeeting} className="flex flex-col gap-3 rounded-md border border-border p-4">
+              <form onSubmit={submitMeeting} className="flex flex-col gap-3 rounded-md p-4 shadow-edge">
                 <div className="flex flex-col gap-1.5">
                   <Label htmlFor="meeting-title">Title</Label>
                   <Input id="meeting-title" required value={meetingTitle} onChange={(e) => setMeetingTitle(e.target.value)} />
@@ -322,7 +339,7 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
             )}
 
             {openForm === "note" && (
-              <form onSubmit={submitNote} className="flex flex-col gap-3 rounded-md border border-border p-4">
+              <form onSubmit={submitNote} className="flex flex-col gap-3 rounded-md p-4 shadow-edge">
                 <div className="flex flex-col gap-1.5">
                   <Label htmlFor="note-body">Note</Label>
                   <Textarea id="note-body" required value={noteBody} onChange={(e) => setNoteBody(e.target.value)} />
@@ -337,9 +354,9 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
           </section>
 
           {/* NETWORK */}
-          <section className="flex flex-col gap-4 p-6">
+          <section className="flex flex-col gap-4 p-5">
             <div className="flex items-center justify-between">
-              <div className="eyebrow">Network · {knows.length + knownBy.length}</div>
+              <div className="section-label">Network · {knows.length + knownBy.length}</div>
               <Button size="sm" variant="outline" onClick={() => setAddingEdge((v) => !v)} aria-label="Add relationship">
                 <UserPlus className="size-4" />
                 Add
@@ -370,7 +387,7 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
                     setBusy(false);
                   }
                 }}
-                className="flex flex-col gap-3 rounded-md border border-border p-4"
+                className="flex flex-col gap-3 rounded-md p-4 shadow-edge"
               >
                 <div className="flex flex-col gap-1.5">
                   <Label htmlFor="edge-contact">Knows</Label>
@@ -443,7 +460,6 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="size-7"
                       aria-label={`Remove relationship with ${r.knows_name}`}
                       onClick={async () => {
                         await api("DELETE", `/api/relationships/${r.id}`);
@@ -468,8 +484,8 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
           </section>
 
           {/* ACTIVITY */}
-          <section className="flex flex-col gap-4 p-6">
-            <div className="eyebrow">Activity</div>
+          <section className="flex flex-col gap-4 p-5">
+            <div className="section-label">Activity</div>
             {activities.length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 No activity yet. Send an email, schedule a meeting, or add a note.
@@ -489,8 +505,8 @@ export function ContactDetail({ id, navigate }: { id: string; navigate: (to: str
                         </span>
                         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                           {a.body && <p className="whitespace-pre-wrap text-sm">{a.body}</p>}
-                          {meta && <p className="text-xs text-muted-foreground">{meta}</p>}
-                          <p className="tabular text-xs text-muted-foreground">{formatTimestamp(a.created_at)}</p>
+                          {meta && <p className="text-[0.8125rem] text-muted-foreground">{meta}</p>}
+                          <p className="tabular text-[0.8125rem] text-muted-foreground">{formatTimestamp(a.created_at)}</p>
                         </div>
                       </li>
                     );

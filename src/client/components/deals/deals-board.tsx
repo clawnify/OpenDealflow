@@ -36,7 +36,7 @@ export function DealsBoard() {
   };
 
   const addButton = (
-    <Button size="sm" className="h-8" onClick={openCreate}>
+    <Button size="sm" onClick={openCreate}>
       <Plus className="size-4" />
       Add deal
     </Button>
@@ -58,10 +58,9 @@ export function DealsBoard() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader title="Deals" count={stats.deals}>
-        <div className="flex flex-col items-end">
-          <div className="eyebrow">Pipeline value</div>
-          <span className="tabular text-sm font-semibold">{formatMoney(dealsTotalValue)}</span>
-        </div>
+        <span className="text-[0.8125rem] text-muted-foreground">
+          Pipeline value <span className="tabular font-semibold text-foreground">{formatMoney(dealsTotalValue)}</span>
+        </span>
         {addButton}
       </PageHeader>
 
@@ -69,7 +68,7 @@ export function DealsBoard() {
         <EmptyState title="No deals yet. Add your first." action={addButton} />
       ) : (
         <div className="min-h-0 flex-1 overflow-x-auto">
-          <div className="flex h-full min-w-max gap-4 p-6">
+          <div className="flex h-full min-w-max gap-4 p-4">
             {stages.map((stage) => {
               const columnDeals = boardDeals.filter((d) => d.stage === stage.key);
               const columnTotal = columnDeals.reduce((sum, d) => sum + (d.value || 0), 0);
@@ -89,7 +88,7 @@ export function DealsBoard() {
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <button aria-label={`Actions for stage ${stage.label}`}
-                            className="rounded p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-secondary hover:text-foreground focus:opacity-100 group-hover:opacity-100 data-[state=open]:opacity-100">
+                            className="inline-flex size-7 items-center justify-center rounded-sm text-muted-foreground opacity-0 transition-opacity hover:bg-secondary hover:text-foreground focus:opacity-100 group-hover:opacity-100 data-[state=open]:opacity-100">
                             <MoreHorizontal className="size-4" />
                           </button>
                         </DropdownMenuTrigger>
@@ -107,10 +106,15 @@ export function DealsBoard() {
                   </div>
 
                   <div className="flex flex-col gap-2">
+                    {columnDeals.length === 0 && (
+                      <p className="rounded-md bg-secondary px-3 py-4 text-center text-[0.8125rem] text-muted-foreground">
+                        No deals in {stage.label}
+                      </p>
+                    )}
                     {columnDeals.map((d) => {
                       const contactName = `${d.contact_first_name ?? ""} ${d.contact_last_name ?? ""}`.trim();
                       return (
-                        // DESIGN.md: resting card = border only, quiet hover one
+                        // DESIGN.md: resting card = inset ring, quiet hover one
                         // tonal step; actions reveal on hover (always visible in
                         // agent mode — never gate an action behind hover there).
                         <Card key={d.id} className="group/card flex flex-col gap-1.5 p-3 transition-colors hover:bg-secondary/50">
@@ -123,14 +127,14 @@ export function DealsBoard() {
                             <div className="flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
                               {d.company_name && (
                                 <span className="flex min-w-0 items-center gap-1.5">
-                                  <EntityIcon name={d.company_name} domain={d.company_domain} className="size-5" />
+                                  <EntityIcon name={d.company_name} domain={d.company_domain} />
                                   <span className="truncate">{d.company_name}</span>
                                 </span>
                               )}
-                              {d.company_name && contactName && <span className="text-border">·</span>}
+                              {d.company_name && contactName && <span aria-hidden className="text-muted-foreground">·</span>}
                               {contactName && (
                                 <span className="flex min-w-0 items-center gap-1.5">
-                                  <Avatar firstName={d.contact_first_name} lastName={d.contact_last_name} className="size-5 text-[0.5625rem]" />
+                                  <Avatar firstName={d.contact_first_name} lastName={d.contact_last_name} className="size-6" />
                                   <span className="truncate">{contactName}</span>
                                 </span>
                               )}
@@ -145,7 +149,7 @@ export function DealsBoard() {
                             )}>
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                  <Button size="icon" variant="ghost" className="size-7" aria-label={`Move ${d.name} to another stage`}>
+                                  <Button size="icon" variant="ghost" aria-label={`Move ${d.name} to another stage`}>
                                     <ArrowRightLeft className="size-3.5" />
                                   </Button>
                                 </DropdownMenuTrigger>
@@ -163,7 +167,6 @@ export function DealsBoard() {
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="size-7"
                                 aria-label={`Edit ${d.name}`}
                                 onClick={() => openEdit(d)}
                               >
@@ -172,7 +175,7 @@ export function DealsBoard() {
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="size-7 text-muted-foreground hover:text-destructive"
+                                className="text-muted-foreground hover:text-destructive"
                                 aria-label={`Delete ${d.name}`}
                                 onClick={() => setDeleteTarget(d)}
                               >
@@ -193,7 +196,7 @@ export function DealsBoard() {
               <button
                 onClick={() => { setStageEditing(undefined); setStageDialogOpen(true); }}
                 aria-label="Add stage"
-                className="flex items-center gap-2 rounded-md border border-dashed border-border px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="flex h-7 items-center gap-1.5 rounded-sm border border-dashed border-border px-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 <Plus className="size-4" />
                 Add stage
@@ -234,7 +237,7 @@ export function DealsBoard() {
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button size="sm" variant="outline">Cancel</Button>
+              <Button size="sm" variant="ghost">Cancel</Button>
             </DialogClose>
             <Button size="sm" variant="destructive" onClick={confirmDelete} disabled={deleting}>
               {deleting ? "Deleting…" : "Delete"}
@@ -314,7 +317,7 @@ function DeleteStageDialog({
         )}
         <DialogFooter>
           <DialogClose asChild>
-            <Button size="sm" variant="outline">Cancel</Button>
+            <Button size="sm" variant="ghost">Cancel</Button>
           </DialogClose>
           <Button size="sm" variant="destructive" onClick={confirm} disabled={busy || (needsReassign && !reassignTo)}>
             {busy ? "Deleting…" : "Delete stage"}

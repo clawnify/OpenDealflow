@@ -24,7 +24,7 @@ export function ContactPreview({
       open
       onClose={onClose}
       onEdit={() => onEdit(contact)}
-      icon={<Avatar firstName={contact.first_name} lastName={contact.last_name} />}
+      icon={<Avatar firstName={contact.first_name} lastName={contact.last_name} className="size-6" />}
       title={fullName || "—"}
       subtitle={contact.title || undefined}
     >
@@ -32,7 +32,7 @@ export function ContactPreview({
         <PreviewField label="Job title">{contact.title || <Empty />}</PreviewField>
         <PreviewField label="Email">
           {contact.email ? (
-            <a href={`mailto:${contact.email}`} className="text-[var(--ring)] hover:underline">{contact.email}</a>
+            <a href={`mailto:${contact.email}`} className="link">{contact.email}</a>
           ) : <Empty />}
         </PreviewField>
         <PreviewField label="Phone">{contact.phone || <Empty />}</PreviewField>

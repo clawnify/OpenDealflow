@@ -120,7 +120,7 @@ export function PropertiesPage() {
 
 function SystemBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded bg-secondary px-1.5 py-0.5 text-xs text-muted-foreground">
+    <span className="inline-flex h-5 items-center gap-1 rounded-full bg-secondary px-2 text-[0.8125rem] text-muted-foreground">
       <Settings className="size-3" />
       System
     </span>
@@ -201,7 +201,7 @@ function EntityAttributes({
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search attributes" className="pl-8" />
       </div>
 
-      <div className="overflow-hidden rounded-md border border-border">
+      <div className="overflow-hidden rounded-md shadow-edge">
         <DndContext sensors={sensors} collisionDetection={closestCenter}
           modifiers={[restrictToVerticalAxis, restrictToParentElement]} onDragEnd={onDragEnd}>
           <Table>
@@ -265,7 +265,7 @@ function EntityAttributes({
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button size="sm" variant="outline">Cancel</Button>
+              <Button size="sm" variant="ghost">Cancel</Button>
             </DialogClose>
             <Button size="sm" variant="destructive" onClick={confirmRemove} disabled={removing}>
               {removing ? "Deleting…" : "Delete"}
@@ -309,7 +309,7 @@ function SortableAttrRow({ def, canDrag, onEdit, onRemove }: { def: CustomFieldD
         <span className="inline-flex items-center gap-2 font-medium">
           <Icon className="size-4 shrink-0 text-muted-foreground" />
           {def.label}
-          <span className="font-mono text-xs font-normal text-muted-foreground">{def.key}</span>
+          <span className="font-mono text-[0.8125rem] font-normal text-muted-foreground">{def.key}</span>
         </span>
       </TableCell>
       <TableCell className="text-muted-foreground">{typeLabel}</TableCell>
@@ -319,7 +319,7 @@ function SortableAttrRow({ def, canDrag, onEdit, onRemove }: { def: CustomFieldD
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button aria-label={`Actions for ${def.label}`}
-              className="rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground">
+              className="inline-flex size-7 items-center justify-center rounded-sm text-muted-foreground hover:bg-secondary hover:text-foreground">
               <MoreHorizontal className="size-4" />
             </button>
           </DropdownMenuTrigger>
@@ -400,14 +400,14 @@ function EditAttribute({
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="edit-label">Label</Label>
             <Input id="edit-label" value={label} onChange={(e) => setLabel(e.target.value)} />
-            <span className="font-mono text-xs text-muted-foreground">{def.key} · {def.field_type} (immutable)</span>
+            <span className="font-mono text-[0.8125rem] text-muted-foreground">{def.key} · {def.field_type} (immutable)</span>
           </div>
 
           {isEnum && (
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="edit-enum">Values (one per line)</Label>
               <textarea id="edit-enum" value={enumText} onChange={(e) => setEnumText(e.target.value)}
-                className="min-h-[80px] rounded-md border border-input bg-transparent px-2 py-1.5 font-mono text-sm" />
+                className="min-h-[80px] rounded-sm bg-card px-2 py-1.5 font-mono text-sm shadow-edge focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_var(--ring),0_0_0_3px_var(--ring-halo)]" />
             </div>
           )}
           {isScore && (
@@ -427,7 +427,7 @@ function EditAttribute({
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" size="sm" variant="outline">Cancel</Button>
+              <Button type="button" size="sm" variant="ghost">Cancel</Button>
             </DialogClose>
             <Button type="submit" size="sm" disabled={busy}>
               {busy ? "Saving…" : "Save"}
@@ -496,13 +496,13 @@ function AddAttribute({
   };
 
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-md border border-border p-4">
-      <div className="eyebrow">New attribute</div>
+    <form onSubmit={submit} className="space-y-3 rounded-md p-4 shadow-edge">
+      <div className="card-title">New attribute</div>
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="prop-label">Label</Label>
           <Input id="prop-label" value={label} placeholder="Fit Score" onChange={(e) => setLabel(e.target.value)} />
-          {key && <span className="font-mono text-xs text-muted-foreground">{key}{dupKey && " — already exists"}</span>}
+          {key && <span className="font-mono text-[0.8125rem] text-muted-foreground">{key}{dupKey && " — already exists"}</span>}
         </div>
         <div className="flex flex-col gap-1.5">
           <Label>Type</Label>
@@ -524,7 +524,7 @@ function AddAttribute({
           <Label htmlFor="prop-enum">Values (one per line)</Label>
           <textarea id="prop-enum" value={enumText} onChange={(e) => setEnumText(e.target.value)}
             placeholder={"Immediate\nStrong\nMonitor"}
-            className="min-h-[80px] rounded-md border border-input bg-transparent px-2 py-1.5 font-mono text-sm" />
+            className="min-h-[80px] rounded-sm bg-card px-2 py-1.5 font-mono text-sm shadow-edge focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_var(--ring),0_0_0_3px_var(--ring-halo)]" />
         </div>
       )}
       {isScore && (

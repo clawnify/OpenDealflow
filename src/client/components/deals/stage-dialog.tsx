@@ -76,7 +76,7 @@ export function StageDialog({
             <Label htmlFor="stage-label">Label</Label>
             <Input id="stage-label" required value={label} placeholder="e.g. IC Review"
               onChange={(e) => setLabel(e.target.value)} />
-            {stage && <span className="font-mono text-xs text-muted-foreground">{stage.key} (immutable)</span>}
+            {stage && <span className="font-mono text-[0.8125rem] text-muted-foreground">{stage.key} (immutable)</span>}
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -89,6 +89,7 @@ export function StageDialog({
                     key={token}
                     type="button"
                     aria-label={`Color ${token}`}
+                    aria-pressed={color === token}
                     onClick={() => setColor(token)}
                     className={cn(
                       "size-6 rounded-full transition-shadow",
@@ -114,24 +115,24 @@ export function StageDialog({
                   type="button"
                   onClick={() => setOutcome(o.v)}
                   className={cn(
-                    "rounded-md border px-2.5 py-1.5 text-sm transition-colors",
+                    "h-7 rounded-sm px-2 text-sm transition-colors",
                     outcome === o.v
-                      ? "border-foreground bg-secondary font-medium"
-                      : "border-border text-muted-foreground hover:bg-secondary",
+                      ? "bg-card font-medium text-foreground shadow-raised"
+                      : "text-muted-foreground shadow-edge hover:bg-secondary",
                   )}
                 >
                   {o.label}
                 </button>
               ))}
             </div>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-[0.8125rem] text-muted-foreground">
               Won announces to Slack; Passed asks for a reason and leaves the pipeline value.
             </span>
           </div>
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" size="sm" variant="outline">Cancel</Button>
+              <Button type="button" size="sm" variant="ghost">Cancel</Button>
             </DialogClose>
             <Button type="submit" size="sm" disabled={busy || !label.trim()}>
               {busy ? "Saving…" : stage ? "Save" : "Add stage"}

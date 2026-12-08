@@ -13,7 +13,7 @@ import { Gauge, Tag, Link2, AtSign, Phone as PhoneIcon, Tags as TagsIcon, Hash, 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
-import { cn, colorClasses, categoryToken, type ColorToken } from "@/lib/utils";
+import { cn, colorClasses, categoryToken, type Tone } from "@/lib/utils";
 import { api } from "@/api";
 import type { AttributeType, CustomFieldDef, EntityType } from "@/types";
 
@@ -64,14 +64,15 @@ function enumValues(def: CustomFieldDef): string[] {
 
 // ── Badge colors (semantic → token, else stable hash) ─────────────────
 
-const SEMANTIC: Record<string, ColorToken> = {
-  high: "emerald", won: "emerald", verified: "emerald", active: "emerald", live: "emerald", qualified: "emerald", hot: "emerald", approved: "emerald",
-  medium: "amber", warm: "amber", strong: "amber", inferred: "amber", negotiating: "amber", pending: "amber",
-  immediate: "rose", urgent: "rose", lost: "rose", rejected: "rose", critical: "rose", churned: "rose",
-  low: "slate", monitor: "slate", general: "slate", cold: "slate", inactive: "slate", new: "slate",
+const SEMANTIC: Record<string, Tone> = {
+  high: "success", won: "success", verified: "success", active: "success", live: "success", qualified: "success", hot: "success", approved: "success",
+  medium: "warning", warm: "warning", strong: "warning", inferred: "warning", negotiating: "warning", pending: "warning",
+  immediate: "danger", urgent: "danger", lost: "danger", rejected: "danger", critical: "danger", churned: "danger",
+  lead: "info", new: "info", open: "info", scheduled: "info", in_progress: "info", contacted: "info",
+  low: "slate", monitor: "slate", general: "slate", cold: "slate", inactive: "slate",
 };
 
-function badgeToken(value: string): ColorToken {
+function badgeToken(value: string): Tone {
   const key = value.toLowerCase().replace(/[[\]()]/g, "").trim();
   return SEMANTIC[key] ?? categoryToken(value);
 }
@@ -81,7 +82,7 @@ function Pill({ value }: { value: string }) {
   return (
     <span
       title={value}
-      className={cn("inline-block max-w-[10rem] truncate rounded-full border px-2 py-0.5 align-middle text-xs font-medium", c.bg, c.text, c.border)}
+      className={cn("inline-block h-5 max-w-[10rem] truncate rounded-full px-2 align-middle text-[0.8125rem] font-medium leading-5", c.bg, c.text)}
     >
       {value}
     </span>
@@ -116,13 +117,13 @@ export function CustomFieldDisplay({ def, value, full = false }: { def: CustomFi
     const max = Number(def.options.max ?? 100);
     const n = Number(value);
     const pct = Math.max(0, Math.min(1, (n - min) / (max - min || 1)));
-    const color = pct >= 0.7 ? "bg-emerald-500" : pct >= 0.4 ? "bg-amber-500" : "bg-rose-500";
+    const color = pct >= 0.7 ? "bg-success-solid" : pct >= 0.4 ? "bg-warning-solid" : "bg-destructive-solid";
     return (
       <span className="inline-flex items-center gap-2">
         <span className="relative h-1.5 w-16 overflow-hidden rounded-full bg-muted">
           <span className={cn("absolute inset-y-0 left-0 rounded-full", color)} style={{ width: `${pct * 100}%` }} />
         </span>
-        <span className="tabular text-xs font-medium">{n}</span>
+        <span className="tabular text-[0.8125rem] font-medium">{n}</span>
       </span>
     );
   }
@@ -132,7 +133,7 @@ export function CustomFieldDisplay({ def, value, full = false }: { def: CustomFi
     return (
       <a href={hrefFor(widget, s)} target={widget === "clawnify::url.url" ? "_blank" : undefined} rel="noreferrer"
         onClick={(e) => e.stopPropagation()} title={s}
-        className="inline-flex max-w-[14rem] items-center gap-1 align-middle text-link hover:underline">
+        className="inline-flex max-w-[14rem] items-center gap-1 align-middle link">
         <span className="truncate">{s}</span>
         {widget === "clawnify::url.url" && <ExternalLink className="size-3 shrink-0 opacity-60" />}
       </a>
@@ -146,7 +147,7 @@ export function CustomFieldDisplay({ def, value, full = false }: { def: CustomFi
     return (
       <span className="inline-flex items-center gap-1 whitespace-nowrap align-middle" title={tags.join(", ")}>
         {shown.map((t) => <Pill key={t} value={t} />)}
-        {extra > 0 && <span className="shrink-0 text-xs text-muted-foreground">+{extra}</span>}
+        {extra > 0 && <span className="shrink-0 text-[0.8125rem] text-muted-foreground">+{extra}</span>}
       </span>
     );
   }
@@ -220,9 +221,9 @@ function TagsInput({ value, onChange }: { value: unknown; onChange: (v: unknown)
     setDraft("");
   };
   return (
-    <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-input px-2 py-1.5">
+    <div className="flex flex-wrap items-center gap-1.5 rounded-sm px-2 py-1.5 shadow-edge">
       {tags.map((t) => (
-        <span key={t} className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-xs">
+        <span key={t} className="inline-flex h-5 items-center gap-1 rounded-full bg-secondary px-2 text-[0.8125rem]">
           {t}
           <button type="button" onClick={() => commit(tags.filter((x) => x !== t))} aria-label={`Remove ${t}`} className="opacity-60 hover:opacity-100">
             <X className="size-3" />
@@ -261,7 +262,7 @@ export function CustomFieldsSection({
   if (defs.length === 0) return null;
   return (
     <>
-      <div className="eyebrow">Custom</div>
+      <div className="section-label">Custom</div>
       <div className="grid grid-cols-2 gap-3">
         {defs.map((def) => (
           <div key={def.id} className={cn("flex flex-col gap-1.5", isFullWidth(def) && "col-span-2")}>

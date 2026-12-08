@@ -35,7 +35,7 @@ export function ConnectionsIndicator() {
           {ITEMS.map(({ key, icon: Icon }) => (
             <Icon key={key} className={cn("size-3.5", connections[key] ? "text-foreground" : "text-muted-foreground opacity-50")} />
           ))}
-          {missing.length === 0 && <span aria-hidden className="size-1.5 rounded-full bg-success" />}
+          {missing.length === 0 && <span aria-hidden className="size-1.5 rounded-full bg-success-solid" />}
         </span>
       </TooltipTrigger>
       <TooltipContent>{summary}</TooltipContent>
